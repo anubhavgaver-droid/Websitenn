@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Get your link | GameNest</title><link rel="stylesheet" href="/style.css">
+<style>[hidden]{display:none!important}.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--g);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin-top:12px;text-align:center}.btn:disabled{opacity:.5}
+.ad{min-height:50px;margin:16px 0;text-align:center}.bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:var(--g);transition:.3s}
+#u{width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font-size:15px}</style></head><body>
+<header><a class="logo" href="/">GameNest</a></header>
+<main>
+<div class="ad" id="ad1"><!-- AD SLOT 1: paste a banner ad code here (top) --></div>
+<div class="card"><h2 id="t">Loading...</h2><div class="bar"><i id="p"></i></div>
+<p class="mut" id="m">Please wait...</p>
+<button class="btn" id="b" hidden></button>
+<div id="f" hidden><p>✅ Your link is ready.</p><input id="u" readonly><button class="btn" id="c">Copy link</button><a class="btn" id="o" target="_blank" rel="noopener">Open link</a></div></div>
+<div class="ad" id="ad2"><!-- AD SLOT 2: paste a banner ad code here (middle) --></div>
+<p class="mut">Ads help keep our content free. When you tap a step button, a sponsor page may open in a new tab. Come back to this page to continue.</p>
+<div class="ad" id="ad3"><!-- AD SLOT 3: paste a banner ad code here (bottom) --></div>
+</main>
+<script>
+var q=function(i){return document.getElementById(i)},id=location.pathname.split('/')[2]||new URLSearchParams(location.search).get('l')||'',d,n=0;
+fetch('/api/start?id='+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){
+ if(j.error){q('t').textContent='Link not found';q('m').textContent='This link is invalid or has been removed.';return;}
+ d=j;q('t').textContent=j.title;q('m').textContent='Complete '+j.steps+' quick steps to get your link.';ready();});
+function ready(){var b=q('b');b.hidden=false;b.disabled=false;b.textContent='Step '+(n+1)+' of '+d.steps+': Tap to continue';}
+q('b').onclick=function(){var b=this,s=8;b.disabled=true;(function t(){
+ if(s>0){b.textContent='Please wait '+s+'s...';s--;setTimeout(t,1000);}
+ else{n++;q('p').style.width=(n/d.steps*100)+'%';if(n<d.steps)ready();else{b.hidden=true;fin();}}})();};
+function fin(){fetch('/api/final?id='+encodeURIComponent(id)+'&token='+d.token).then(function(r){return r.json()}).then(function(j){
+ if(j.error==='wait'){setTimeout(fin,(j.left||2)*1000);return;}
+ if(j.error){q('m').textContent='This session expired. Please reload the page.';return;}
+ q('m').textContent='All steps done!';q('f').hidden=false;q('u').value=j.url;q('o').href=j.url;});}
+q('c').onclick=function(){navigator.clipboard.writeText(q('u').value);this.textContent='Copied ✓';};
+</script></body></html>
