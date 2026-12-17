@@ -8,7 +8,12 @@ binding = "ASSETS"
 not_found_handling = "404-page"
 run_worker_first = true
 
+[[d1_databases]]
+binding = "DB"
+database_name = "linkdb"
+database_id = "c608f1cd-1d3b-4987-9a5c-1936c12c9870"
+
 [vars]
 SITE_HEAD = '<meta name="monetag" content="5b6803c956a4d3e59085c0fcfbafdf3c"><script src="https://quge5.com/88/tag.min.js" data-zone="325014" async data-cfasync="false"></script>'
-SECRET = 'koi-lamba-random-text-yahan'
-LINKS = '{"story1":{"t":"मेरी स्टोरी","u":"https://t.me/pratilipifm0900","s":3}}'
+ADMIN_PASS = 'CHANGE-THIS-PASSWORD'
+SECRET = 'CHANGE-THIS-LONG-RANDOM-TEXT'
