@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /s/
 Disallow: /get.html
+Disallow: /admin.html
