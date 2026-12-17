@@ -52,7 +52,9 @@ export default {
       }
     } catch (e) { return J({ error: 'server error' }, 500); }
     const m = p.match(/^\/s\/([\w-]+)$/);
-    const r = await env.ASSETS.fetch(m ? new Request(u.origin + '/get.html', req) : req);
+    let r = await env.ASSETS.fetch(m ? new Request(u.origin + '/get', req) : req);
+    if (m && r.status >= 300 && r.status < 400 && r.headers.get('location'))
+      r = await env.ASSETS.fetch(new Request(new URL(r.headers.get('location'), u.origin), req));
     if ((env.SITE_HEAD || env.SITE_BODY) && (r.headers.get('content-type') || '').includes('text/html')) {
       const rw = new HTMLRewriter();
       if (env.SITE_HEAD) rw.on('head', { element(e) { e.append(env.SITE_HEAD, { html: true }); } });
